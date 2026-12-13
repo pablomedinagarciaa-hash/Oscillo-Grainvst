@@ -3,6 +3,7 @@ project(OscilloGrain VERSION 1.0.0)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_POLICY_VERSION_MINIMUM 3.5 CACHE STRING "" FORCE)
 
 include(FetchContent)
 FetchContent_Declare(
@@ -20,6 +21,7 @@ endif()
 
 juce_add_plugin(OscilloGrain
     COMPANY_NAME "PMG Audio"
+    BUNDLE_ID "com.pmgaudio.oscillograin"
     IS_SYNTH FALSE
     NEEDS_MIDI_INPUT FALSE
     NEEDS_MIDI_OUTPUT FALSE
