@@ -1,0 +1,41 @@
+name: Build OSCILLO-GRAIN VST3 & AU
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Configure CMake
+        run: cmake -B build -A x64 -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+      - name: Build VST3 & Standalone (Release)
+        run: cmake --build build --config Release --target OscilloGrain_VST3 OscilloGrain_Standalone --parallel
+      - name: Upload Windows VST3 Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: OSCILLO-GRAIN-Windows-VST3
+          if-no-files-found: error
+          path: |
+            build/OscilloGrain_artefacts/**/VST3/OSCILLO-GRAIN.vst3
+            build/OscilloGrain_artefacts/**/Standalone/OSCILLO-GRAIN.exe
+
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Configure CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+      - name: Build VST3, AU & Standalone (Release)
+        run: cmake --build build --config Release --target OscilloGrain_VST3 OscilloGrain_AU OscilloGrain_Standalone --parallel
+      - name: Upload macOS VST3 & AU Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: OSCILLO-GRAIN-macOS-VST3-AU
+          if-no-files-found: error
+          path: |
+            build/OscilloGrain_artefacts/**/VST3/OSCILLO-GRAIN.vst3
+            build/OscilloGrain_artefacts/**/AU/OSCILLO-GRAIN.component
+            build/OscilloGrain_artefacts/**/Standalone/OSCILLO-GRAIN.app
